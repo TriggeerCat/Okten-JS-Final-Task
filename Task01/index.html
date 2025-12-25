@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Name and Value List</title>
+    <link rel="stylesheet" href="src/styles/style.css">
+    <link rel="stylesheet" href="src/styles/style-tablet.css">
+    <link rel="stylesheet" href="src/styles/style-phone.css">
+</head>
+<body>
+<main>
+    <div class="wrap">
+        <h2>Test</h2>
+    </div>
+
+    <div class="wrap">
+        <form name="name-value">
+            <label>
+                Name/Value Pair
+                <span class="flex">
+                    <br>
+                    <input placeholder="Name=Value" type="text" id="nvInput">
+                    <button id="buttonAdd" type='button'>Add</button>
+                </span>
+                <span class="errorSpan" id="errorSpanAddPair"></span>
+            </label>
+        </form>
+    </div>
+
+    <div class="wrap">
+        <form name="name-value">
+            <label>
+                Name/Value Pair List
+                <br>
+                <span class="flex">
+                    <textarea id="nvTextArea" readonly></textarea>
+                    <span class="flex" id="buttonsSpan">
+                        <button id="buttonSortName" type='button'>Sort by Name</button>
+                        <button id="buttonSortValue" type='button'>Sort by Value</button>
+                        <button id="buttonDeleteAll" type='button'>Delete All Pairs</button>
+                        <br>
+                        <input id="inputDeleteOne" placeholder="Pair Position">
+                        <button id="buttonDeleteOne" type='button'>Delete One Pair by It's Position</button>
+                        <span class="errorSpan" id="errorSpanDeleteOne"></span>
+                    </span>
+                </span>
+            </label>
+        </form>
+    </div>
+</main>
+
+<script src="src/scripts/main.js"></script>
+</body>
+</html>

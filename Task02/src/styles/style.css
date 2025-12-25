@@ -1,0 +1,79 @@
+﻿.outlined-block {
+    padding: 8px;
+    border: 2px darkgray solid;
+    margin: 8px;
+}
+
+/* index.html */
+
+#users-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.user-block {
+    flex-basis: 45%;
+}
+
+/* user-details.html */
+
+#user-info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.user-one-info:nth-child(even) {
+    background-color: lightgray;
+}
+
+#posts-info-block {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 8px;
+}
+
+#button-posts {
+    align-self: center;
+    width: 90vw;
+}
+
+.post-title-block {
+    flex-basis: 18%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.post-title-block:nth-child(odd) {
+    background-color: lightgray;
+}
+
+/* post-details.html */
+
+.post-one-info:nth-child(even) {
+    background-color: lightgray;
+}
+
+#comments-block {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.comment-block {
+    flex-basis: 24%;
+    padding: 4px;
+}
+
+.comment-block:nth-child(3n + 1) {
+    background-color: lightgray;
+}
+
+.comment-block:nth-child(3n + 2) {
+    background-color: darkgray;
+}
