@@ -10,20 +10,20 @@ const errorPair = document.getElementById('errorSpanAddPair');
 const errorPosition = document.getElementById('errorSpanDeleteOne');
 
 // Placeholder data for testing purposes
-// let items = [
-//     {name: "Apple", value: "42"},
-//     {name: "Banana", value: "low"},
-//     {name: "Cherry", value: "19"},
-//     {name: "Date", value: "high"},
-//     {name: "Elderberry", value: "3"},
-//     {name: "Fig", value: "medium"},
-//     {name: "Grape", value: "19"},
-//     {name: "Honeydew", value: "none"},
-//     {name: "Kiwi", value: "-5"},
-//     {name: "Lemon", value: "urgent"}
-// ];
+let items = [
+    {name: "Apple", value: "42"},
+    {name: "Banana", value: "low"},
+    {name: "Cherry", value: "19"},
+    {name: "Date", value: "high"},
+    {name: "Elderberry", value: "3"},
+    {name: "Fig", value: "medium"},
+    {name: "Grape", value: "19"},
+    {name: "Honeydew", value: "none"},
+    {name: "Kiwi", value: "-5"},
+    {name: "Lemon", value: "urgent"}
+];
 
-let items = [];
+// let items = [];
 
 function resetTextArea() {
     textArea.value = '';
@@ -39,7 +39,7 @@ buttonAdd.onclick = () => {
         errorPair.innerText = 'The field is empty';
         return;
     }
-    if (inputPair.value.match(/^[A-Za-z0-9 ]+=[A-Za-z0-9 ]+$/)) {
+    if (inputPair.value.match(/^[A-Za-z0-9- ]+=[A-Za-z0-9- ]+$/)) {
         const itemData = inputPair.value.replace(' ', '').split('=');
         inputPair.value = '';
         errorPair.innerText = '';
@@ -53,9 +53,10 @@ buttonAdd.onclick = () => {
 function buttonSortBy(key) {
     if (items.length > 1) {
         items.sort((a, b) => {
-            if (typeof a[key] === 'number' || typeof b[key] === 'number')
-                return +a[key] > +b[key] ?? -1;
-            return a[key] > b[key] ?? -1;
+            if (!isNaN(Number(a[key])) && !isNaN(Number(b[key]))) {
+                return a[key] - b[key];
+            }
+            return a[key].localeCompare(b[key]);
         });
     }
 }
